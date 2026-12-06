@@ -154,8 +154,13 @@ nav.top .logo{flex:none;font:26px/40px "Pinyon Script",cursive;color:var(--gold2
 <style>
 #catalogue{padding-top:clamp(34px,5vw,60px)}
 .book{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-width:thin}
-.book button.pg{flex:none;width:min(360px,74vw);scroll-snap-align:center;border:0;padding:0;background:#fff;border-radius:6px;cursor:zoom-in;box-shadow:0 22px 44px rgba(0,0,0,.45);transition:transform .3s}
-.book button.pg:hover{transform:translateY(-4px) rotate(-.4deg)}
+.book .pg{position:relative;flex:none;width:min(360px,74vw);scroll-snap-align:center;background:#fff;border-radius:6px;cursor:zoom-in;box-shadow:0 22px 44px rgba(0,0,0,.45);transition:transform .3s}
+.book .pg:hover{transform:translateY(-4px) rotate(-.4deg)}
+.hot{position:absolute;display:block;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 2px var(--gold2);background:rgba(241,215,150,.18)}
+.lbw{position:relative;display:inline-block;line-height:0}
+.lbw img{display:block}
+.booknote{color:var(--soft);font-size:14px;margin:0 0 6px}
 .book img{display:block;width:100%;aspect-ratio:595/842;border-radius:6px}
 .bookbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .bookbar .sp{flex:1}
@@ -164,6 +169,7 @@ nav.top .logo{flex:none;font:26px/40px "Pinyon Script",cursive;color:var(--gold2
 </style>
 <section class="wrap" id="catalogue">
   <div class="chap" style="padding-top:0"><header><h2><i>La</i> liste en PDF</h2><small>Les mêmes cadeaux, mis en page sur 3 pages</small></header></div>
+  <p class="booknote">Touche une page pour l’agrandir. Les boutons verts « Voir… » ouvrent directement le site du magasin.</p>
   <div class="book" id="book"></div>
   <div class="bookbar">
     <button class="round" id="prev" aria-label="Page précédente">‹</button>
@@ -243,7 +249,7 @@ footer .fine{font-size:13px;color:#a9a18f;margin-top:26px}
 .msg{background:#fff;border:1px dashed #cfc3a8;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0}
 .sheet .acts .btn{flex:1}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
-.lb img{max-width:min(860px,100%);max-height:88vh;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6);background:#fff}
+.lb img{max-width:min(860px,calc(100vw - 32px));max-height:88vh;width:auto;height:auto;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6);background:#fff}
 .lb .x{color:#fff;position:fixed}
 .lb .round{position:fixed;top:50%;background:rgba(0,0,0,.4)}
 .lb #lp{left:10px}.lb #ln{right:10px}
@@ -254,7 +260,7 @@ footer .fine{font-size:13px;color:#a9a18f;margin-top:26px}
 <div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Page du PDF">
   <button class="x" id="lx" aria-label="Fermer">×</button>
   <button class="round" id="lp" aria-label="Page précédente">‹</button>
-  <img id="lbImg" alt="">
+  <div class="lbw" id="lbw"><img id="lbImg" alt=""><span id="lbHot"></span></div>
   <button class="round" id="ln" aria-label="Page suivante">›</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -418,11 +424,12 @@ function mark(id){ if(!mine.includes(id)){mine.push(id);store.set("mesCadeaux",m
 function closeOv(id){ $(id).classList.remove("on") }
 
 /* catalogue */
-$("book").innerHTML=PAGES.map((p,i)=>`<button class="pg" data-page="${i}" aria-label="Agrandir la page ${i+1}"><img src="${p}" alt="Page ${i+1} du PDF" loading="lazy"></button>`).join("");
+const hots=i=>(LINKS[i]||[]).map(l=>`<a class="hot" href="${esc(l[4])}" target="_blank" rel="noopener" aria-label="Ouvrir le lien" style="left:${l[0]/595.28*100}%;top:${l[1]/841.89*100}%;width:${l[2]/595.28*100}%;height:${l[3]/841.89*100}%"></a>`).join("");
+$("book").innerHTML=PAGES.map((p,i)=>`<div class="pg" data-page="${i}" role="button" tabindex="0" aria-label="Agrandir la page ${i+1}"><img src="${p}" alt="Page ${i+1} du PDF" loading="lazy">${hots(i)}</div>`).join("");
 let pi=0;
 const scrollPg=d=>{const b=$("book"),w=b.children[0].offsetWidth+22;b.scrollBy({left:d*w,behavior:"smooth"})};
 $("prev").onclick=()=>scrollPg(-1);$("next").onclick=()=>scrollPg(1);
-function lb(i){pi=(i+PAGES.length)%PAGES.length;$("lbImg").src=PAGES[pi];$("lbImg").alt="Page "+(pi+1)+" du PDF";$("lb").classList.add("on")}
+function lb(i){pi=(i+PAGES.length)%PAGES.length;$("lbImg").src=PAGES[pi];$("lbHot").innerHTML=hots(pi);$("lbImg").alt="Page "+(pi+1)+" du PDF";$("lb").classList.add("on")}
 $("lx").onclick=()=>closeOv("lb");$("lp").onclick=()=>lb(pi-1);$("ln").onclick=()=>lb(pi+1);
 $("lb").onclick=e=>{if(e.target.id==="lb")closeOv("lb")};
 $("surp").onclick=()=>{surprise=!surprise;store.set("surprise",surprise);render();toast(surprise?"Mode surprise activé sur cet appareil":"Réservations visibles")};
@@ -430,6 +437,7 @@ $("surp").onclick=()=>{surprise=!surprise;store.set("surprise",surprise);render(
 /* clicks */
 document.addEventListener("click", async e=>{
   const go=e.target.closest("[data-go]"); if(go){ $(go.dataset.go)?.scrollIntoView({behavior:"smooth"}); return; }
+  if(e.target.closest(".hot")) return;
   const pg=e.target.closest("[data-page]"); if(pg){ lb(+pg.dataset.page); return; }
   const g=e.target.closest("[data-gift]"); if(g){ openGift(g.dataset.gift); return; }
   if(e.target.closest("[data-close]") || e.target.id==="gift"){ closeOv("gift"); return; }
@@ -452,6 +460,7 @@ document.addEventListener("click", async e=>{
   busy[id]=false; render();
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.matches && e.target.matches(".pg[data-page]")){ lb(+e.target.dataset.page); return; }
   if(e.key==="Escape"){closeOv("gift");closeOv("lb")}
   if($("lb").classList.contains("on")){if(e.key==="ArrowLeft")lb(pi-1);if(e.key==="ArrowRight")lb(pi+1)}
 });
