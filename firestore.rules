@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reservations/{item} {
+      allow read: if true;
+      // Réserver : seulement un cadeau de la liste, pas déjà pris (une création, jamais une modification)
+      allow create: if request.auth != null
+        && item in ['jean-bleu','chino','baskets','baskets-anthracite','polo-blanc','polo-bleu','polo-rouge','sweat',
+                    'pull-gris','pull-chocolat','ceinture','blakely','chaussettes','tshirts',
+                    'jean-gris','manteau','bracelet-initiales','bracelet-tresse']
+        && request.resource.data.keys().hasOnly(['uid','name','at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.at == request.time;
+      // Marquer « commandé » : seulement la personne qui a réservé, et seulement ce champ
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ordered'])
+        && request.resource.data.ordered is bool;
+      // Annuler : seulement la personne qui a réservé
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}

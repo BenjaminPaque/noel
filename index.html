@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma liste de Noël</title>
+<meta name="description" content="Ma liste de Noël 2026 : les cadeaux, les tailles et les liens. Réserve un cadeau en un geste.">
+<meta property="og:title" content="Ma liste de Noël">
+<meta property="og:description" content="Les cadeaux, les tailles et les liens. Réserve un cadeau en un geste.">
+<meta property="og:image" content="https://benjaminpaque.github.io/noel/og.jpg">
+<meta property="og:url" content="https://benjaminpaque.github.io/noel/">
+<meta name="theme-color" content="#0f2219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 12 40h40z' fill='%231d4a35'/%3E%3Cpath d='M32 22 8 56h48z' fill='%231d4a35'/%3E%3Crect x='28' y='54' width='8' height='8' fill='%235b3a22'/%3E%3Ccircle cx='32' cy='8' r='5' fill='%23cfa95e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, elegant family Christmas, old-money calm with one moment of magic.
+   IDEA: a letter sealed with wax that opens onto a night-time Christmas catalogue.
+   PICTURE: a lit fir tree with twinkling lights and wrapped gifts, then the gifts themselves.
+   COLOUR and TYPE: midnight pine, cream paper, gold leaf, holly red for giving; Cormorant Garamond, Jost, Pinyon Script for the hand.
+   LAYOUT: seal intro, hero (title, countdown, tree), sizes tag, brand chapters of cards, the PDF booklet, closing letter. */
+:root{color-scheme:dark;--bg:#0f2219;--bg2:#163a2a;--paper:#f6f0e2;--ink:#1d1b17;--muted:#6d665a;--gold:#cfa95e;--gold2:#f1d796;--holly:#a3262a;--cream:#f3ecdc;--soft:#cfc6b2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(120% 60% at 70% 0%,#1d4733 0%,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}button,input{font:inherit}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--cream);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1b17;border-color:var(--gold)}
+.btn.red{background:var(--holly);border-color:var(--holly);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+#seal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 40%,#1d4733,#0b1a13);transition:opacity .8s}
+#seal.gone{opacity:0;pointer-events:none}
+.env{position:relative;width:min(340px,82vw);aspect-ratio:3/2;background:linear-gradient(160deg,#f8f2e4,#e9dfc8);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5);perspective:900px}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.4%);border-radius:6px}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#efe6d2,#e2d6bb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.2,1);z-index:2}
+.wax{position:absolute;left:50%;top:58%;width:84px;height:84px;margin:-42px;border:0;border-radius:50%;cursor:pointer;z-index:3;background:radial-gradient(circle at 35% 30%,#d2443f,#8e1c20 60%,#6e1418);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.3);color:#f3c9b6;font:36px/84px "Pinyon Script",cursive;transition:transform .5s,opacity .5s}
+.wax::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(255,215,200,.35)}
+.wax:hover{transform:scale(1.06)}
+.letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fffaf0;border-radius:4px;display:grid;place-items:center;text-align:center;color:var(--ink);font:italic 600 26px/1.1 "Cormorant Garamond",serif;transition:transform .9s .5s cubic-bezier(.3,0,.2,1);z-index:1}
+.letter small{display:block;font:13px Jost,sans-serif;color:var(--muted);font-style:normal;margin-top:6px}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .wax{transform:scale(1.4);opacity:0}.open .letter{transform:translateY(-62%)}
+.hint{position:absolute;bottom:max(8vh,40px);left:0;right:0;text-align:center;color:var(--soft);font-size:15px}
+.hint button{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 10px}
+</style>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div id="seal" role="dialog" aria-label="Ouvrir la liste">
+  <div class="env" id="env">
+    <div class="letter"><div>Ma liste de Noël<small>Noël 2026</small></div></div>
+    <div class="flap"></div>
+    <button class="wax" id="waxBtn" aria-label="Briser le sceau et ouvrir la liste">BP</button>
+  </div>
+  <div class="hint">Touche le sceau pour ouvrir la lettre<br><button id="skip">Passer</button></div>
+</div>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:rgba(12,28,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(207,169,94,.25)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.top button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--soft);cursor:pointer;font-size:14.5px}
+nav.top button:hover{color:var(--cream);border-color:rgba(207,169,94,.5)}
+nav.top .logo{flex:none;font:26px/40px "Pinyon Script",cursive;color:var(--gold2);padding:0 10px 0 0}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(20px,4vw,40px)}
+.kick{font:italic 500 21px "Cormorant Garamond",serif;color:var(--gold2)}
+.hero h1{font-size:clamp(44px,7.2vw,86px);font-weight:500;line-height:.98;margin:8px 0 14px;background:linear-gradient(180deg,#fff7e2 10%,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400;display:block;font-size:.9em;line-height:1.1}
+.hero p{max-width:30em;color:var(--soft);font-size:17px;margin:0 0 20px}
+.count{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.count div{min-width:74px;padding:10px 12px;border:1px solid rgba(207,169,94,.45);border-radius:14px;text-align:center;background:rgba(255,255,255,.03)}
+.count b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.tree{width:100%;max-width:470px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.prog{margin-top:18px;max-width:420px;display:none}
+.prog .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s}
+.prog small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tree{max-width:320px;order:-1;margin-bottom:-10px}}
+</style>
+<nav class="top" aria-label="Sections"><div class="wrap" id="nav"><span class="logo">Noël</span></div></nav>
+<header class="wrap hero">
+  <div>
+    <div class="kick">Noël 2026</div>
+    <h1>Ma liste <em>de Noël</em></h1>
+    <p>Des classiques bien choisis, avec les bonnes tailles et le lien du magasin. Choisis un cadeau, préviens les autres en un geste, et le tour est joué.</p>
+    <div class="count" id="count" aria-label="Compte à rebours jusqu'au réveillon"></div>
+    <div class="ctas">
+      <button class="btn gold" data-go="g0">Voir les cadeaux</button>
+      <button class="btn" data-go="catalogue">Feuilleter le PDF</button>
+    </div>
+    <div class="prog" id="prog"><div class="bar"><i id="progBar"></i></div><small id="progTxt"></small></div>
+  </div>
+  <svg class="tree" viewBox="0 0 400 470" role="img" aria-label="Sapin illuminé avec des cadeaux">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f1d796" stop-opacity=".35"/><stop offset="1" stop-color="#f1d796" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fir" x1="0" x2="1"><stop offset="0" stop-color="#2f6b4c"/><stop offset=".45" stop-color="#1d4a35"/><stop offset="1" stop-color="#0f2b1e"/></linearGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset="1" stop-color="#b98d43"/></linearGradient>
+      <filter id="bl"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <circle cx="200" cy="230" r="200" fill="url(#glow)"/>
+    <ellipse cx="200" cy="440" rx="190" ry="22" fill="#e9efe9" opacity=".9"/>
+    <ellipse cx="200" cy="436" rx="150" ry="12" fill="#fff"/>
+    <rect x="186" y="380" width="28" height="44" rx="3" fill="#5b3a22"/>
+    <path d="M200 70 L128 196 Q200 214 272 196Z" fill="url(#fir)"/>
+    <path d="M200 140 L100 290 Q200 312 300 290Z" fill="url(#fir)"/>
+    <path d="M200 215 L72 390 Q200 418 328 390Z" fill="url(#fir)"/>
+    <path d="M200 70 L128 196 Q150 202 168 204Z M200 140 L100 290 Q125 298 150 301Z M200 215 L72 390 Q100 400 135 405Z" fill="#3f8460" opacity=".55"/>
+    <g fill="none" stroke="url(#gd)" stroke-width="2.4" stroke-linecap="round">
+      <path d="M150 168 Q200 196 252 172"/><path d="M122 250 Q200 290 282 252"/><path d="M96 340 Q200 390 308 342"/>
+    </g>
+    <g id="lights" fill="#ffe3a0"></g>
+    <g>
+      <circle cx="172" cy="214" r="9" fill="#a3262a"/><circle cx="169" cy="211" r="3" fill="#fff" opacity=".45"/>
+      <circle cx="246" cy="300" r="10" fill="url(#gd)"/><circle cx="242" cy="296" r="3" fill="#fff" opacity=".5"/>
+      <circle cx="140" cy="320" r="10" fill="#a3262a"/><circle cx="137" cy="316" r="3" fill="#fff" opacity=".45"/>
+      <circle cx="226" cy="150" r="8" fill="url(#gd)"/><circle cx="270" cy="372" r="11" fill="#a3262a"/><circle cx="266" cy="368" r="3" fill="#fff" opacity=".45"/>
+      <circle cx="190" cy="368" r="9" fill="url(#gd)"/>
+    </g>
+    <g transform="translate(200 62)"><circle r="26" fill="#f1d796" opacity=".5" filter="url(#bl)"/><path class="tw" style="animation-duration:3.2s" d="M0-20 L5.9-6.2 20.9-6.2 8.8 2.6 13.4 17 0 8.2-13.4 17-8.8 2.6-20.9-6.2-5.9-6.2Z" fill="url(#gd)"/></g>
+    <g>
+      <rect x="86" y="372" width="78" height="62" rx="3" fill="#f3ecdc"/><rect x="86" y="372" width="78" height="10" fill="#e3d8bf"/><rect x="119" y="372" width="12" height="62" fill="#a3262a"/><path d="M125 372 q-22-22 -26 -4 q6 8 26 4 q22-22 26-4 q-6 8-26 4" fill="#a3262a"/>
+      <rect x="238" y="360" width="86" height="74" rx="3" fill="#a3262a"/><rect x="238" y="360" width="86" height="11" fill="#8a1f23"/><rect x="275" y="360" width="12" height="74" fill="url(#gd)"/><rect x="238" y="392" width="86" height="10" fill="url(#gd)"/><path d="M281 360 q-24-24 -28 -4 q6 9 28 4 q24-24 28-4 q-6 9-28 4" fill="url(#gd)"/>
+      <rect x="168" y="398" width="60" height="38" rx="3" fill="#1d4a35"/><rect x="193" y="398" width="10" height="38" fill="#f3ecdc"/><rect x="168" y="412" width="60" height="9" fill="#f3ecdc"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.tag{position:relative;margin:8px auto 10px;max-width:880px;background:var(--paper);color:var(--ink);border-radius:18px;padding:18px clamp(16px,3vw,28px) 18px clamp(52px,7vw,72px);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.tag::before{content:"";position:absolute;left:20px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--gold)}
+.tag h2{font-size:24px;font-style:italic;font-weight:600;margin-right:6px}
+.tag dl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.tag dl div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.tag dt{font-size:13px;color:var(--muted)}.tag dd{margin:0;font:600 20px "Cormorant Garamond",serif}
+</style>
+<div class="wrap">
+  <section class="tag" aria-label="Mes tailles">
+    <h2>Mes tailles</h2>
+    <dl>
+      <div><dt>Hauts</dt><dd>M</dd></div><div><dt>Polos ETQ</dt><dd>L</dd></div><div><dt>Jeans</dt><dd>32/34</dd></div><div><dt>Pointure</dt><dd>44</dd></div><div><dt>Ceinture</dt><dd>34</dd></div><div><dt>Chaussettes</dt><dd>43-46</dd></div><div><dt>Taille</dt><dd>1m83, 70 kg</dd></div>
+    </dl>
+  </section>
+</div>
+
+<style>
+#catalogue{padding-top:clamp(34px,5vw,60px)}
+.book{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-width:thin}
+.book button.pg{flex:none;width:min(360px,74vw);scroll-snap-align:center;border:0;padding:0;background:#fff;border-radius:6px;cursor:zoom-in;box-shadow:0 22px 44px rgba(0,0,0,.45);transition:transform .3s}
+.book button.pg:hover{transform:translateY(-4px) rotate(-.4deg)}
+.book img{display:block;width:100%;aspect-ratio:595/842;border-radius:6px}
+.bookbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bookbar .sp{flex:1}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--cream);cursor:pointer;font-size:20px}
+#dlMsg{color:var(--soft);font-size:14px;width:100%}
+</style>
+<section class="wrap" id="catalogue">
+  <div class="chap" style="padding-top:0"><header><h2><i>La</i> liste en PDF</h2><small>Les mêmes cadeaux, mis en page sur 3 pages</small></header></div>
+  <div class="book" id="book"></div>
+  <div class="bookbar">
+    <button class="round" id="prev" aria-label="Page précédente">‹</button>
+    <button class="round" id="next" aria-label="Page suivante">›</button>
+    <span class="sp"></span>
+    <a class="btn gold" href="Liste-de-Noel-2026.pdf" download="Liste de Noel 2026.pdf">Télécharger le PDF</a>
+    <span id="dlMsg" role="status"></span>
+  </div>
+</section>
+
+<style>
+main{position:relative;z-index:1}
+.chap{padding-top:clamp(34px,5vw,60px)}
+.chap header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid rgba(207,169,94,.35);padding-bottom:12px}
+.chap h2{font-size:clamp(32px,4.4vw,48px);font-weight:500;color:var(--cream)}
+.chap h2 i{font-family:"Pinyon Script",cursive;font-style:normal;color:var(--gold2);font-weight:400;font-size:.8em;margin-right:8px}
+.chap header small{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{position:relative;background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.ph{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.price{position:absolute;right:12px;top:12px;background:var(--paper);border-radius:8px 4px 4px 8px;padding:6px 12px 6px 18px;font:600 20px/1 "Cormorant Garamond",serif;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.price::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--gold)}
+.ribbon{position:absolute;left:-44px;top:22px;transform:rotate(-38deg);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1b17;font-size:13px;font-weight:500;padding:6px 52px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.card.taken .ph img{filter:grayscale(.3)}
+.card.done .ph img{filter:grayscale(1) brightness(1.05);opacity:.55}
+.card.done h3,.card.done .det,.card.done .brand,.card.done .price{opacity:.55}
+.ribbon.grey{background:#8d887d;color:#fff}
+.acts .btn.ghost{flex:none;background:none;color:#6d665a;border-color:#cfc3a8}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:13px;color:var(--muted)}
+.card h3{font-size:25px}
+.det{font-size:14.5px;color:#3d3a33;margin:0}
+.ps{font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.acts .btn{min-height:44px;font-size:14px;padding:0 14px;white-space:nowrap;color:#1d4a35;border-color:#1d4a35}
+.acts .btn.red{color:#fff;border-color:var(--holly);flex:1}
+.acts .btn.mine{background:#1d4a35;color:#fff;flex:1}
+.acts .btn[disabled]{opacity:.55;cursor:default;transform:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);align-items:center;max-width:820px;margin:0 auto}
+.or{width:72px;height:72px;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d2443f,#8e1c20 60%,#6e1418);color:#f6d6c6;font:italic 600 26px "Cormorant Garamond",serif;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+@media(max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}.or{margin:14px auto}}
+.note{margin:14px 0 0;color:var(--soft);font-size:14px}
+</style>
+<main class="wrap" id="list"></main>
+
+
+<style>
+footer{text-align:center;padding:clamp(60px,8vw,110px) 0 70px}
+footer .sig{font:clamp(48px,8vw,84px)/1.1 "Pinyon Script",cursive;color:var(--gold2)}
+footer h2{font-size:clamp(26px,3.6vw,38px);font-style:italic;font-weight:500;margin-top:8px}
+footer p{color:var(--soft);margin:8px 0 0}
+footer .surp{margin-top:22px;min-height:44px;background:none;border:1px solid rgba(207,169,94,.45);border-radius:999px;color:var(--soft);padding:0 16px;cursor:pointer;font-size:14px}
+footer .fine{font-size:13px;color:#a9a18f;margin-top:26px}
+</style>
+<footer class="wrap">
+  <div class="sig">Joyeux Noël</div>
+  <h2>Merci beaucoup et joyeux Noël !</h2>
+  <p>Je vous souhaite de très belles fêtes de fin d’année.</p>
+  <p><button id="surp" class="surp"></button></p>
+  <p class="fine">Prix indicatifs relevés début décembre 2026, ils peuvent changer sur les sites.</p>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,12,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.sheet{position:relative;width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(20px) scale(.97);opacity:0}}
+.sheet .row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.sheet .row img{width:76px;height:94px;object-fit:cover;border-radius:10px;background:#fff}
+.sheet h3{font-size:28px}.sheet p{margin:8px 0;color:#3d3a33;font-size:15px}
+.sheet label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+.sheet input{width:100%;min-height:46px;border:1px solid #cfc3a8;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:var(--ink);margin-top:4px}
+.msg{background:#fff;border:1px dashed #cfc3a8;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0}
+.sheet .acts .btn{flex:1}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+.lb img{max-width:min(860px,100%);max-height:88vh;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6);background:#fff}
+.lb .x{color:#fff;position:fixed}
+.lb .round{position:fixed;top:50%;background:rgba(0,0,0,.4)}
+.lb #lp{left:10px}.lb #ln{right:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;z-index:70;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.35s;font-size:15px;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<div class="ov" id="gift" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="sheet" id="gSheet"></div></div>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Page du PDF">
+  <button class="x" id="lx" aria-label="Fermer">×</button>
+  <button class="round" id="lp" aria-label="Page précédente">‹</button>
+  <img id="lbImg" alt="">
+  <button class="round" id="ln" aria-label="Page suivante">›</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.FIREBASE_CONFIG = null; /* rempli après la création du projet Firebase */</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG;
+if (cfg && cfg.apiKey) {
+  try {
+    const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const { initializeApp } = await import(V + "firebase-app.js");
+    const { getAuth, signInAnonymously, onAuthStateChanged } = await import(V + "firebase-auth.js");
+    const { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, updateDoc, serverTimestamp } = await import(V + "firebase-firestore.js");
+    const app = initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
+    window.FB = {
+      onUser(cb){ onAuthStateChanged(auth, u => cb(u ? u.uid : null)); signInAnonymously(auth).catch(() => cb(null)); },
+      watch(cb, err){ onSnapshot(collection(db, "reservations"), qs => { const m = {}; qs.forEach(d => { const v = d.data(); if (v && v.uid) m[d.id] = v; }); cb(m); }, err); },
+      reserve(id, name){ return setDoc(doc(db, "reservations", id), { uid: auth.currentUser.uid, name: name || "", at: serverTimestamp() }); },
+      cancel(id){ return deleteDoc(doc(db, "reservations", id)); },
+      setOrdered(id, v){ return updateDoc(doc(db, "reservations", id), { ordered: v }); }
+    };
+    dispatchEvent(new Event("fb-ready"));
+  } catch (e) { console.warn("Firebase indisponible", e); }
+}
+</script>
+<script>
+{
+const ITEMS = [
+ {id:"jean-bleu",g:0,n:"Jean bleu",b:"ETQ · JD 01 Straight",d:"Taille W32 / L34, bleu clair",p:"119 €",u:"https://www.etq-amsterdam.com/fr/products/jd-01-essence-straight-daylight-blue"},
+ {id:"chino",g:0,n:"Chino sable",b:"ETQ · TP 04 Essence",d:"Taille M, couleur Sand",p:"79 €",u:"https://www.etq-amsterdam.com/fr/products/tp-04-essence-chino-sand"},
+ {id:"baskets",g:0,n:"Baskets en daim",b:"ETQ · LT 03",d:"Pointure 44, Desert Taupe",p:"189 €",u:"https://www.etq-amsterdam.com/fr/products/lt-03-suede-desert-taupe"},
+ {id:"baskets-anthracite",g:0,n:"Baskets anthracite",b:"ETQ · LT 03 nubuck et mesh",d:"Pointure 44, anthracite",p:"149 €",ps:"En promo, sinon 249 €",u:"https://www.etq-amsterdam.com/fr/products/lt-03-nubuck-mesh-anthracite"},
+ {id:"polo-blanc",g:0,n:"Polo blanc cassé",b:"ETQ · PO 05 en maille",d:"Taille L, coupe ajustée",p:"79 €",u:"https://www.etq-amsterdam.com/fr/products/po-05-tailored-buttonless-off-white"},
+ {id:"polo-bleu",g:0,n:"Polo bleu nuit",b:"ETQ · PO 05 en maille",d:"Taille L, coupe ajustée",p:"79 €",u:"https://www.etq-amsterdam.com/fr/products/po-05-tailored-buttonless-blueberry"},
+ {id:"polo-rouge",g:0,n:"Polo rouge brique",b:"ETQ · PO 05 en maille",d:"Taille L, coupe ajustée",p:"79 €",u:"https://www.etq-amsterdam.com/fr/products/po-05-tailored-buttonless-clay-red"},
+ {id:"sweat",g:0,n:"Sweat sable",b:"ETQ · SW 01 Marked",d:"Taille M, coton épais 300 g/m²",p:"69 €",ps:"En promo, sinon 119 €",u:"https://www.etq-amsterdam.com/fr/products/sw-01-marked-sand-2-0"},
+ {id:"pull-gris",g:1,n:"Pull zippé gris clair",b:"Charles Tyrwhitt · pur mérinos",d:"Taille M",p:"69,95 €",u:"https://www.charlestyrwhitt.com/eu/en_IE/pure-merino-zip-neck-jumper---light-grey/KNM0005LGY.html"},
+ {id:"pull-chocolat",g:1,n:"Pull col rond chocolat",b:"Charles Tyrwhitt · pur mérinos",d:"Taille M, marron chocolat",p:"99,95 €",ps:"Souvent en promo",u:"https://www.charlestyrwhitt.com/eu/en_IE/pure-merino-crew-neck-jumper---chocolate-brown/KNM0017CHC.html"},
+ {id:"ceinture",g:1,n:"Ceinture en cuir",b:"Charles Tyrwhitt · cuir italien lisse",d:"Taille 34, chocolat, boucle argentée",p:"59,95 €",u:"https://www.charlestyrwhitt.com/eu/en_IE/leather-formal-belt---chocolate/ACB0223CHC.html"},
+ {id:"blakely",g:2,n:"Pull Blakely",b:"Blakely · Idris Oversized",d:"Taille M, noir",p:"49 €",u:"https://eu.blakelyclothing.com/products/idris-oversized-hoodie-black"},
+ {id:"chaussettes",g:2,n:"Chaussettes mi-hautes",b:"Exemple : BOSS, lot de 5",d:"43-46, couleurs classiques, autre marque OK",p:"39,95 €",u:"https://fr.zalando.be/boss-5p-rs-uni-cc-chaussettes-open-miscellaneous-bb182f08n-t12.html"},
+ {id:"tshirts",g:2,n:"T-shirts blancs col V",b:"BOSS · lot de 3",d:"Taille M",p:"38,35 €",ps:"Le lot de 3",u:"https://fr.zalando.be/boss-classic-3-pack-caraco-white-bb182n03a-a11.html"},
+ {id:"jean-gris",g:3,n:"Jean gris",b:"Marque au choix",d:"Gris délavé, coupe droite. Je fais 1m83 pour 70 kg, normalement du 32/34."},
+ {id:"manteau",g:3,n:"Manteau taupe",b:"Marque au choix",d:"Taille M, long ou mi-long, c'est surtout la couleur qui compte."},
+ {id:"bracelet-initiales",g:4,n:"Bracelet initiales",b:"Maxxim Paris · NORTH",d:"P en haut, B à gauche, T à droite, une patte en bas. Délai 14 à 16 jours ouvrables.",p:"69 €",u:"https://www.maxximparis.com/fr/collections/armbanden/products/north?variant=53914775552328"},
+ {id:"bracelet-tresse",g:4,n:"Bracelet cuir tressé",b:"Modèle au choix",d:"Cuir tressé noir, fermoir argenté ou gris, discret, pour aller avec ma montre noire."}
+];
+const GROUPS = [["ETQ Amsterdam","Jeans, chino, baskets, polos et sweat"],["Charles Tyrwhitt","Pulls en mérinos et ceinture"],["Blakely et Zalando","Les petits essentiels"],["Marque au choix","C'est la couleur et la coupe qui comptent"],["Les bracelets","L'un ou l'autre"]];
+const PAGES = ["pdf/p-1.jpg","pdf/p-2.jpg","pdf/p-3.jpg"];
+const LINKS = [[[62.0,430.0,89.2,22.0,"https://www.etq-amsterdam.com/fr/products/jd-01-essence-straight-daylight-blue"],[233.8,430.0,96.3,22.0,"https://www.etq-amsterdam.com/fr/products/tp-04-essence-chino-sand"],[405.5,430.0,97.4,22.0,"https://www.etq-amsterdam.com/fr/products/sw-01-marked-sand-2-0"],[64.0,746.0,90.0,22.0,"https://www.etq-amsterdam.com/fr/products/po-05-tailored-buttonless-off-white"],[323.6,746.0,68.2,22.0,"https://www.etq-amsterdam.com/fr/products/lt-03-suede-desert-taupe"],[399.9,746.0,92.4,22.0,"https://www.etq-amsterdam.com/fr/products/lt-03-nubuck-mesh-anthracite"]],[[62.0,416.0,86.5,22.0,"https://www.charlestyrwhitt.com/eu/en_IE/pure-merino-zip-neck-jumper---light-grey/KNM0005LGY.html"],[233.8,416.0,86.5,22.0,"https://www.charlestyrwhitt.com/eu/en_IE/pure-merino-crew-neck-jumper---chocolate-brown/KNM0017CHC.html"],[405.5,416.0,112.6,22.0,"https://www.charlestyrwhitt.com/eu/en_IE/leather-formal-belt---chocolate/ACB0223CHC.html"],[62.0,754.0,86.5,22.0,"https://eu.blakelyclothing.com/products/idris-oversized-hoodie-black"],[233.8,754.0,99.7,22.0,"https://fr.zalando.be/boss-5p-rs-uni-cc-chaussettes-open-miscellaneous-bb182f08n-t12.html"],[405.5,754.0,115.7,22.0,"https://fr.zalando.be/boss-classic-3-pack-caraco-white-bb182n03a-a11.html"]],[[62.0,656.0,111.9,22.0,"https://www.maxximparis.com/fr/collections/armbanden/products/north?variant=53914775552328"]]];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const byId = id => ITEMS.find(i=>i.id===id);
+
+let res = {}, uid = null, FB = null, busy = {}, surprise = store.get("surprise", false), online = false;
+let mine = store.get("mesCadeaux", []), done = store.get("mesCommandes", []);
+const shared = () => !!(FB && uid && online);
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
+
+/* intro seal */
+function closeSeal(){ $("seal").classList.add("gone"); store.set("lettreOuverte",true); setTimeout(()=>$("seal").remove(),900) }
+if(store.get("lettreOuverte",false)) $("seal").remove();
+else { $("waxBtn").onclick=()=>{ $("env").classList.add("open"); setTimeout(closeSeal,1700) }; $("skip").onclick=closeSeal; }
+
+/* snow on canvas */
+(()=>{const c=$("snow"),x=c.getContext("2d");let W,H,F=[];const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px"};size();addEventListener("resize",size);
+ for(let i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.0006+Math.random()*.0012,w:Math.random()*6});
+ const draw=t=>{x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.75)";for(const f of F){if(!rm){f.y+=f.s;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}const px=(f.x+Math.sin(t/2400+f.w)*.012)*W;x.globalAlpha=.25+f.r/4;x.beginPath();x.arc(px,f.y*H,f.r*devicePixelRatio,0,7);x.fill()}if(!rm)requestAnimationFrame(draw)};requestAnimationFrame(draw)})();
+
+/* tree lights */
+(()=>{const pts=[[150,168],[175,181],[200,186],[226,182],[252,172],[122,250],[150,266],[180,276],[214,277],[248,270],[282,252],[96,340],[130,360],[166,373],[204,377],[240,372],[276,360],[308,342],[200,110],[185,240],[220,325]];
+ $("lights").innerHTML=pts.map((p,i)=>`<circle class="tw" cx="${p[0]}" cy="${p[1]}" r="${i%3?3.2:4.2}" style="animation-delay:${(i*0.37)%2.4}s"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ffd27a" opacity=".18"/>`).join("")})();
+
+/* countdown to Christmas Eve, 19h */
+function tick(){const now=new Date(),t=new Date(now.getFullYear(),11,24,19,0,0);let s=Math.max(0,Math.floor((t-now)/1000));
+ if(s===0){$("count").innerHTML=`<div style="min-width:auto;padding:12px 18px"><b>C'est le réveillon !</b></div>`;return}
+ const u=[["jours",Math.floor(s/86400)],["heures",Math.floor(s%86400/3600)],["min",Math.floor(s%3600/60)],["sec",s%60]];
+ $("count").innerHTML=u.map(([l,v])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}
+tick();setInterval(tick,1000);
+
+/* nav */
+$("nav").innerHTML+=`<button data-go="catalogue">Le PDF</button>`+GROUPS.map((g,i)=>`<button data-go="g${i}">${esc(g[0])}</button>`).join("");
+
+/* cards */
+function state(it){
+  if(surprise) return "owner";
+  const r=res[it.id];
+  if(shared()){ if(r&&r.uid===uid) return r.ordered?"mine-done":"mine"; if(r) return r.ordered?"taken-done":"taken"; return "free"; }
+  if(done.includes(it.id)) return "local-done";
+  if(mine.includes(it.id)) return "local";
+  return "free";
+}
+function waDone(it){return "https://wa.me/?text="+encodeURIComponent("Pour la liste de Noël : c'est commandé pour "+it.n+" ("+it.b+") !")}
+function card(it){
+  const s=state(it), r=res[it.id]||{};
+  const view = it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">Voir</a>` : "";
+  const b = busy[it.id]?"disabled":"";
+  let main="", rib="", grey=false;
+  if(s==="free") main=`<button class="btn red" data-gift="${it.id}" ${b}>${shared()?"Je le réserve":"Je l'offre"}</button>`;
+  if(s==="taken"){ main=`<button class="btn red" disabled>Réservé${r.name?" par "+esc(r.name):""}</button>`; rib="Réservé"; }
+  if(s==="taken-done"){ main=`<button class="btn red" disabled>Déjà commandé</button>`; rib="Commandé"; grey=true; }
+  if(s==="mine"){ main=`<button class="btn mine" data-order="${it.id}" ${b}>C'est commandé</button><button class="btn ghost" data-cancel="${it.id}" ${b}>Annuler</button>`; rib="Ton cadeau"; }
+  if(s==="mine-done"){ main=`<button class="btn ghost" data-unorder="${it.id}" ${b}>Pas encore commandé</button>`; rib="Commandé"; grey=true; }
+  if(s==="local"){ main=`<a class="btn mine" data-lorder="${it.id}" href="${waDone(it)}" target="_blank" rel="noopener">C'est commandé</a><button class="btn ghost" data-unmark="${it.id}">Annuler</button>`; rib="Tu l'offres"; }
+  if(s==="local-done"){ main=`<button class="btn ghost" data-lunorder="${it.id}">Pas encore commandé</button>`; rib="Commandé"; grey=true; }
+  const cls = grey ? " done" : (s==="taken" ? " taken" : "");
+  return `<article class="card${cls}">
+    <div class="ph"><img src="img/${it.id}.jpg" alt="${esc(it.n)}" loading="lazy">${it.p?`<span class="price">${esc(it.p)}</span>`:""}${rib?`<span class="ribbon${grey?" grey":""}">${rib}</span>`:""}</div>
+    <div class="body"><div class="brand">${esc(it.b)}</div><h3>${esc(it.n)}</h3><p class="det">${esc(it.d)}</p>${it.ps?`<div class="ps">${esc(it.ps)}</div>`:""}
+    <div class="acts">${view}${main}</div></div></article>`;
+}
+let io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px"}) : null;
+function render(){
+  $("list").innerHTML = GROUPS.map((g,gi)=>{
+    const its=ITEMS.filter(i=>i.g===gi);
+    const head=`<header><h2>${gi===4?"<i>Les</i>bracelets":esc(g[0])}</h2><small>${esc(g[1])}</small></header>`;
+    const body = gi===4 ? `<div class="duo">${card(its[0])}<div class="or">ou</div>${card(its[1])}</div>` : `<div class="grid">${its.map(card).join("")}</div>`;
+    return `<section class="chap" id="g${gi}">${head}${body}</section>`;
+  }).join("") + `<p class="note">${surprise?"Mode surprise : les réservations sont cachées sur cet appareil.":shared()?"Quand tu réserves un cadeau, tout le monde voit tout de suite qu'il est pris, et par qui. Tu peux annuler depuis le même téléphone.":"Quand tu choisis « Je l'offre », un message tout prêt part dans le groupe WhatsApp de la famille, et la liste s'en souvient sur ton téléphone."}</p>`;
+  document.querySelectorAll(".card").forEach(c=>{ if(io && !render.done) io.observe(c); else c.classList.add("in"); });
+  render.done=true;
+  const n=Object.keys(res).length, nd=Object.values(res).filter(v=>v.ordered).length, p=$("prog");
+  if(shared() && !surprise){p.style.display="block";$("progBar").style.width=(n/ITEMS.length*100)+"%";$("progTxt").textContent=n===0?"Aucun cadeau réservé pour l'instant":n+(n>1?" cadeaux réservés":" cadeau réservé")+" sur "+ITEMS.length+(nd?", dont "+nd+(nd>1?" déjà commandés":" déjà commandé"):"");}
+  else p.style.display="none";
+  $("surp").textContent = surprise ? "Montrer les réservations" : "Tu es Benji ? Active le mode surprise";
+}
+
+/* gift sheet */
+function waText(it,name){return (name?name+" : ":"")+"Pour la liste de Noël, je m'occupe de : "+it.n+" ("+it.b+"). Ne l'achetez pas !"}
+function openGift(id){
+  const it=byId(id); const s=$("gSheet"); const nm=store.get("prenom","");
+  const head=`<button class="x" data-close aria-label="Fermer">×</button><div class="row"><img src="img/${it.id}.jpg" alt=""><div><div class="brand">${esc(it.b)}</div><h3 id="gTitle">${esc(it.n)}</h3>${it.p?`<div style="font:600 20px 'Cormorant Garamond',serif">${esc(it.p)}</div>`:""}</div></div>`;
+  if(shared()){
+    s.innerHTML=head+`<p>Tout le monde verra que ce cadeau est pris, avec ton prénom. Une fois acheté, appuie sur « C'est commandé » : le cadeau passera en gris pour tout le monde.</p>
+      <label for="nm">Ton prénom</label><input id="nm" autocomplete="given-name" maxlength="30" value="${esc(nm)}" placeholder="Par exemple : Maman">
+      <div class="acts" style="margin-top:14px"><button class="btn" data-close>Pas encore</button><button class="btn red" data-confirm="${it.id}">Je le réserve</button></div>`;
+    $("nm").oninput=e=>store.set("prenom",e.target.value.trim());
+  } else {
+    s.innerHTML=head+`<p>Préviens la famille pour que personne ne l'achète en double : le message est déjà écrit, tu n'as qu'à choisir le groupe.</p>
+      <label for="nm">Ton prénom</label><input id="nm" autocomplete="given-name" value="${esc(nm)}" placeholder="Par exemple : Maman">
+      <div class="msg" id="msg">${esc(waText(it,nm))}</div>
+      <div class="acts"><button class="btn" id="copy">Copier le message</button><a class="btn red" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText(it,nm))}">Envoyer sur WhatsApp</a></div>`;
+    $("nm").oninput=e=>{const v=e.target.value.trim();store.set("prenom",v);$("msg").textContent=waText(it,v);$("wa").href="https://wa.me/?text="+encodeURIComponent(waText(it,v))};
+    $("wa").onclick=()=>{mark(it.id);setTimeout(()=>closeOv("gift"),300)};
+    $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").textContent);mark(it.id);toast("Message copié, colle-le dans le groupe de la famille");closeOv("gift")}catch(_){toast("Copie impossible ici, sélectionne le texte à la main")}};
+  }
+  $("gift").classList.add("on"); setTimeout(()=>s.querySelector("#nm")?.focus(),60);
+}
+function mark(id){ if(!mine.includes(id)){mine.push(id);store.set("mesCadeaux",mine)} render(); toast("C'est noté, merci !"); }
+function closeOv(id){ $(id).classList.remove("on") }
+
+/* catalogue */
+$("book").innerHTML=PAGES.map((p,i)=>`<button class="pg" data-page="${i}" aria-label="Agrandir la page ${i+1}"><img src="${p}" alt="Page ${i+1} du PDF" loading="lazy"></button>`).join("");
+let pi=0;
+const scrollPg=d=>{const b=$("book"),w=b.children[0].offsetWidth+22;b.scrollBy({left:d*w,behavior:"smooth"})};
+$("prev").onclick=()=>scrollPg(-1);$("next").onclick=()=>scrollPg(1);
+function lb(i){pi=(i+PAGES.length)%PAGES.length;$("lbImg").src=PAGES[pi];$("lbImg").alt="Page "+(pi+1)+" du PDF";$("lb").classList.add("on")}
+$("lx").onclick=()=>closeOv("lb");$("lp").onclick=()=>lb(pi-1);$("ln").onclick=()=>lb(pi+1);
+$("lb").onclick=e=>{if(e.target.id==="lb")closeOv("lb")};
+$("surp").onclick=()=>{surprise=!surprise;store.set("surprise",surprise);render();toast(surprise?"Mode surprise activé sur cet appareil":"Réservations visibles")};
+
+/* clicks */
+document.addEventListener("click", async e=>{
+  const go=e.target.closest("[data-go]"); if(go){ $(go.dataset.go)?.scrollIntoView({behavior:"smooth"}); return; }
+  const pg=e.target.closest("[data-page]"); if(pg){ lb(+pg.dataset.page); return; }
+  const g=e.target.closest("[data-gift]"); if(g){ openGift(g.dataset.gift); return; }
+  if(e.target.closest("[data-close]") || e.target.id==="gift"){ closeOv("gift"); return; }
+  const um=e.target.closest("[data-unmark]"); if(um){ mine=mine.filter(x=>x!==um.dataset.unmark); store.set("mesCadeaux",mine); render(); toast("Annulé. Pense à prévenir la famille."); return; }
+  const lo=e.target.closest("[data-lorder]"); if(lo){ const k=lo.dataset.lorder; if(!done.includes(k)){done.push(k);store.set("mesCommandes",done)} render(); toast("Noté comme commandé. Envoie le message à la famille."); return; }
+  const lu=e.target.closest("[data-lunorder]"); if(lu){ done=done.filter(x=>x!==lu.dataset.lunorder); store.set("mesCommandes",done); render(); return; }
+  const od=e.target.closest("[data-order]"), uo=e.target.closest("[data-unorder]");
+  if((od||uo) && shared()){ const k=(od||uo).dataset[od?"order":"unorder"]; busy[k]=true; render();
+    try{ await FB.setOrdered(k, !!od); toast(od?"Super, c'est noté comme commandé !":"Remis en réservé."); }catch(_){ toast("Ça n'a pas marché, réessaie dans un instant."); }
+    busy[k]=false; render(); return; }
+  const cf=e.target.closest("[data-confirm]"), cc=e.target.closest("[data-cancel]");
+  const id = cf ? cf.dataset.confirm : cc ? cc.dataset.cancel : null;
+  if(!id || !shared()) return;
+  const name = (store.get("prenom","")||"").slice(0,30);
+  busy[id]=true; closeOv("gift"); render();
+  try{
+    if(cf){ await FB.reserve(id, name); toast("Réservé, merci !"); }
+    else { await FB.cancel(id); toast("Réservation annulée."); }
+  }catch(err){ toast(cf ? "Oups, quelqu'un vient de le réserver, ou la connexion a coupé." : "Ça n'a pas marché, réessaie dans un instant."); }
+  busy[id]=false; render();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeOv("gift");closeOv("lb")}
+  if($("lb").classList.contains("on")){if(e.key==="ArrowLeft")lb(pi-1);if(e.key==="ArrowRight")lb(pi+1)}
+});
+
+render();
+
+/* shared reservations through Firebase, set up by the module script */
+function connect(){
+  FB = window.FB || null; if(!FB) return;
+  FB.onUser(u=>{ uid=u; render(); });
+  FB.watch(m=>{ res=m; online=true; render(); }, ()=>{ online=false; render(); });
+}
+if(window.FB) connect(); else addEventListener("fb-ready", connect, {once:true});
+}
+</script>
+</body>
+</html>
